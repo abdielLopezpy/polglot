@@ -1,0 +1,94 @@
+{
+  "name": "polglot",
+  "displayName": "Polglot",
+  "description": "Intelligent Markdown reader with Spanish/English language detection",
+  "version": "0.1.2",
+  "publisher": "polglot",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/polglot/polglot"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "polglot.readAloud",
+        "title": "Polglot: Read Aloud",
+        "icon": "$(play)"
+      },
+      {
+        "command": "polglot.stopReading",
+        "title": "Polglot: Stop Reading",
+        "icon": "$(debug-stop)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "polglot.readAloud",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Polglot",
+      "properties": {
+        "polglot.languageOverride": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "es",
+            "en"
+          ],
+          "description": "Force a specific language (\"es\", \"en\", or \"auto\" for detection)"
+        },
+        "polglot.showReadingTime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show reading time in the status bar"
+        },
+        "polglot.wordsPerMinute": {
+          "type": "number",
+          "default": 200,
+          "description": "Words per minute for reading time calculation"
+        },
+        "polglot.enableSpellcheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable spell checking (when available)"
+        },
+        "polglot.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the polglot-lsp binary (auto-detected if empty)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

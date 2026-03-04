@@ -1,0 +1,12 @@
+[extension]
+id = "polglot"
+name = "Polglot"
+description = "Intelligent Markdown reading with Spanish/English language detection"
+version = "0.1.0"
+schema_version = 1
+authors = ["polglot contributors"]
+repository = "https://github.com/polglot/polglot"
+
+[language_servers.polglot-lsp]
+name = "Polglot LSP"
+languages = ["Markdown"]

@@ -1,0 +1,26 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Node / VSCode extension
+editors/vscode/node_modules/
+editors/vscode/out/
+editors/vscode/*.vsix
+
+# Zed extension build
+editors/zed/target/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
