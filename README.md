@@ -119,6 +119,49 @@ npm install
 npm run compile
 ```
 
+## Publishing
+
+### VSCode Marketplace
+
+1. Create a publisher at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage)
+2. Create a Personal Access Token (PAT) at [dev.azure.com](https://dev.azure.com) with **Marketplace > Manage** scope
+3. Add the PAT as a GitHub secret named `VSCE_PAT`
+4. Create a release tag:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The GitHub Action [publish-vscode.yml](.github/workflows/publish-vscode.yml) will automatically package and publish to the VSCode Marketplace.
+
+### Zed Extensions
+
+1. Fork [github.com/zed-industries/extensions](https://github.com/zed-industries/extensions)
+2. Add your extension entry to `extensions.toml`:
+
+```toml
+[polglot]
+repository = "https://github.com/polglot/polglot"
+subdir = "editors/zed"
+version = "0.1.0"
+```
+
+3. Open a Pull Request and wait for approval from the Zed team.
+
+The GitHub Action [publish-zed.yml](.github/workflows/publish-zed.yml) builds the WASM artifact on every release.
+
+### GitHub Releases (LSP binaries)
+
+The [release.yml](.github/workflows/release.yml) workflow automatically builds `polglot-lsp` for 4 platforms when you push a version tag:
+
+| Platform | Artifact |
+|----------|----------|
+| Linux x64 | `polglot-lsp-x86_64-unknown-linux-gnu.tar.gz` |
+| macOS x64 | `polglot-lsp-x86_64-apple-darwin.tar.gz` |
+| macOS ARM | `polglot-lsp-aarch64-apple-darwin.tar.gz` |
+| Windows x64 | `polglot-lsp-x86_64-pc-windows-msvc.zip` |
+
 ---
 
 # Español
